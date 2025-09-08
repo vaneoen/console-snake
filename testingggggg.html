@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head></head>
+
+<body>
+
+    <script>
+        function pyramidDirection(count, inverted, character) {
+            const rows = [];
+            
+            for (let i = 1; i <= count; i++) {
+                if (inverted) {
+                    rows.unshift(" ".repeat(count - i) + character.repeat(2 * i - 1) + " ".repeat(count - i));
+                } else {
+                    rows.push(" ".repeat(count - i) + character.repeat(2 * i - 1) + " ".repeat(count - i));
+                }
+            };
+
+            return rows;
+        };
+
+        function pyramidDisplay(count, inverted, character){
+            let result = "";
+            for (const row of pyramidDirection(count, inverted, character)) {
+                result = result + row + "\n";
+            };
+
+            
+           return result;
+
+
+        };
+
+        console.log(pyramidDisplay(5, false, '#'));
+
+    </script>
+</body>
+
+</html>

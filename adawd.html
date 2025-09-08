@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head></head>
+
+<body>
+    <button onclick='direction = 0'>Up</button>
+    <button onclick='direction = 1'>Right</button>
+    <button onclick='direction = 2'>Down</button>
+    <button onclick='direction = 3'>Left</button>
+
+
+    <script>
+        let snake = [13];
+        let gBoard = [
+            1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+            1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+            1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+            1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+            1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+            1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+            1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+            1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+            1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+            1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+            1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 
+            1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+        ];
+        /*
+            0 = Empty Space
+            1 = Wall
+            2 = Fruit
+            3 = Snake
+        */
+
+        let icon = [
+            ' ',
+            '#',
+            '@',
+            '*'
+        ];
+
+        let direction = 1;
+        
+        function levelDisplay (board) {
+            console.clear();
+
+            for (let j = 0; j <= 11; j++) {
+                let temp = '';
+
+                for (let i = 0; i <= 11; i++) {
+                    if (snake.includes(i + j*12)) {
+                        temp += icon[3]
+                    } else {
+                        temp += icon[board[(i+j*12)]]
+                    };
+                };
+
+                console.log(temp);
+            };
+        };
+
+        function randNum (max) {
+            return Math.floor(Math.random()*max);
+        }
+
+        function spawnFruit () {
+            let temp = [];
+            for (let i = 0; i <= gBoard.length; i++) {
+                if (gBoard[i] === 0 & !snake.includes[i]) {
+                    temp.push(i);
+                };
+            };
+            gBoard[temp[randNum(temp.length-1)]] = 2;
+        };
+
+        function startGame() {
+            let snakeHead = snake[snake.length - 1];
+
+            if (direction === 0) {
+                snakeHead -= 12;
+            } else if (direction === 1) {
+                snakeHead += 1;
+            } else if (direction === 2) {
+                snakeHead += 12;
+            } else if (direction === 3) {
+                snakeHead -= 1;
+            };
+
+            let snakePos = gBoard[snakeHead];
+            snake.push(snakeHead);
+
+            if (snakePos === 1 || snakePos === 3) {
+                clearInterval(intervalID);
+                return console.log('Game Over!');
+            };
+
+            if (snakePos === 2) {
+                gBoard[snakeHead] = 0;
+                spawnFruit();
+            } else {
+                snake.shift();
+            };
+            
+            levelDisplay(gBoard);
+        };
+        
+        spawnFruit();
+
+        const intervalID = setInterval(
+            startGame, 750
+        );
+        
+        console.log(snake);
+        levelDisplay(gBoard);
+        
+        
+        
+
+    </script>
+</body>
+
+</html>

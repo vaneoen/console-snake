@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head></head>
+
+<body>
+    <button onclick='direction = "up"'>Up</button>
+    <button onclick='direction = "down"'>Down</button>
+    <button onclick='direction = "left"'>Left</button>
+    <button onclick='direction = "right"'>Right</button>
+    
+
+    <script>
+        var direction = '';
+
+        let gameBoard = [
+            '_','_','_','_','_','_','_',
+            '|','@','@','@','@','@','|',
+            '|','@','@','@','@','@','|',
+            '|','@','@','@','@','@','|',
+            '|','@','@','@','@','@','|',
+            '|','@','@','@','@','@','|',
+            '_','_','_','_','_','_','_'
+        ];
+
+        
+        function displayBoard (board, snakePosition){
+            board[snakePosition] = '=';
+            snakePosition =[];
+            
+            for (j = 0; j <= 6; j++){
+                let temp = '';
+
+                for (let i=0; i <= 6; i++){
+                    temp = temp + board[(i+j*7)];
+                };
+
+                console.log (temp);
+            };
+        };
+
+        let snakePosition = 15;
+
+        displayBoard(gameBoard, 15);
+
+       
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>

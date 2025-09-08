@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head></head>
+
+<body>
+    <button onclick='playGame(0)'>1</button>
+    <button onclick='playGame(1)'>2</button>
+    <button onclick='playGame(2)'>3</button>
+    <br>
+    <button onclick='playGame(3)'>4</button>
+    <button onclick='playGame(4)'>5</button>
+    <button onclick='playGame(5)'>6</button>
+    <br>
+    <button onclick='playGame(6)'>7</button>
+    <button onclick='playGame(7)'>8</button>
+    <button onclick='playGame(8)'>9</button>
+
+    <script>
+        let gBoard = [
+            0,0,0,
+            0,0,0,
+            0,0,0
+        ];
+
+        // 0 Empty Space 
+        // 1 'O'
+        // 2 'X'
+
+        let icon = [
+            ' ',
+            'O',
+            'X'
+        ];
+
+        let lastMove = 0;
+
+        displayBoard(gBoard);
+
+        function displayBoard (board) {
+            console.clear();
+            for (let i = 0; i<=2; i++) {
+                let temp ='';
+                for(let j=0; j <= 2; j++) {
+                    temp += icon[board[j + i*3]];
+                };
+                console.log(temp);
+            };
+        };
+
+        function playGame(btn) {
+            makeMove(btn);
+            displayBoard(gBoard);
+            winGame(lastMove);
+        };
+
+        function winGame(X) {
+            if (gBoard[0] === X) {
+                if (gBoard[1] === X) {
+                    if (gBoard[2] === X) {
+                        resetGame();
+                    };
+                };
+
+                if (gBoard[3] === X) {
+                    if ( gBoard[6] === X) {
+                        resetGame();
+                    };
+                };
+            };
+
+            if (gBoard[8] === X) {
+                if (gBoard[7] === X) {
+                    if (gBoard[6] === X) {
+                        resetGame();
+                    };
+                };
+
+                if (gBoard[5] === X) {
+                    if ( gBoard[2] === X) {
+                        resetGame();
+                    };
+                };
+            };
+
+            if (gBoard[4] === X) {
+                if (gBoard[2] === X) {
+                    if (gBoard[6] === X) {
+                        resetGame();
+                    };
+                };
+
+                if (gBoard[0] === X) {
+                    if ( gBoard[8] === X) {
+                        resetGame();
+                    };
+                };
+
+                if (gBoard[1] === X) {
+                    if (gBoard[7] === X) {
+                        resetGame();
+                    };
+                };
+
+                if (gBoard[3] === X) {
+                    if ( gBoard[5] === X) {
+                        resetGame();
+                    };
+                };
+            };
+        };
+        
+        function makeMove(btn) {
+            if (gBoard[btn] !== 0) {
+                return;
+            };
+
+            gBoard[btn] = lastMove;
+
+            
+            if (lastMove === 1) {
+                lastMove = 2
+            } else {
+                lastMove = 1
+            };
+
+            gBoard[btn] = lastMove;
+
+        };
+
+        function resetGame () {
+            alert('YOU WIN!');
+
+            gBoard = [
+                0,0,0,
+                0,0,0,
+                0,0,0
+            ];
+
+            lastMove = 0;
+            displayBoard(gBoard);
+        };
+    </script>
+</body>
+
+</html>

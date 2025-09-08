@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function getVowelCount (sentence) {
+            let result = 0;
+            let vowels = ['a', 'e', 'i', 'o', 'u'];
+            for (let i = 0; i <=sentence.length - 1; i++){
+                if (vowels.includes(sentence[i])) {
+                    result++
+                };
+            };
+            console.log(result);
+
+            return 'Hello World!'
+        };
+           
+
+        getVowelCount('testing testing');
+
+
+        // YOU GOT THE RIGHT ANSWER WITH THE WRONG METHOD XDDDDDDDD vvvvvvvvvvvvvv
+        // function getVowelCount (sentence) {
+        //     let result = 0;
+        //     let vowels = ['a', 'e', 'i', 'o', 'u'];
+        //     for (i = 0; i <=sentence.length - 1; i++){
+        //         if (vowels.includes(sentence[i]) === true){
+        //             result = result + true;
+        //         };
+        //     };
+        //     return console.log(result);
+        // };
+
+
+        // code camp version 
+        // function getVowelCount(sentence) {
+        //     const vowels = "aeiou";
+        //     let count = 0;
+
+        //     for (const char of sentence.toLowerCase()) {
+        //         if (vowels.includes(char)) {
+        //         count++;
+        //         }
+        //     }
+        //     return count;
+        // }
+
+
+    </script>
+</body>
+</html>
